@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classcord — Tu espacio</title>
+<meta name="theme-color" content="#5865f2">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#111318;--panel:#191c24;--panel2:#202430;--line:#2c3140;--text:#f4f5fb;--muted:#9ba3b7;--accent:#7584ff;--accent2:#5865f2;--green:#43c994;--danger:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#252b4a 0,transparent 38%),radial-gradient(ellipse at 100% 100%,#1d3340 0,transparent 35%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;color:white;background:var(--accent2);padding:11px 16px;border-radius:12px;font-weight:700;transition:.18s}button:hover{transform:translateY(-2px);filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+input{background:#12151d;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px 13px;width:100%;outline:none}input:focus{border-color:var(--accent)}
+.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}
+#landing{max-width:1050px;margin:auto;padding:42px 24px}.brand{display:flex;align-items:center;gap:12px;font:700 25px 'Space Grotesk';letter-spacing:-1px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#9aa5ff,#5865f2);display:grid;place-items:center;box-shadow:0 8px 30px #5865f255;font-size:23px}
+.hero{text-align:center;padding:76px 10px 48px}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#7584ff20;color:#b9c1ff;border:1px solid #7584ff44;padding:7px 13px;border-radius:30px;font-size:12px;font-weight:700}.hero h1{font:700 clamp(42px,7vw,72px)/1.02 'Space Grotesk';letter-spacing:-3px;margin:20px 0 16px}.gradient{background:linear-gradient(90deg,#aeb8ff,#7be1c2);-webkit-background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:590px;margin:auto;line-height:1.7}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:780px;margin:0 auto}.card{background:linear-gradient(145deg,#202532ed,#191c24ed);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 50px #0002}.card h2{margin:10px 0 6px;font:700 22px 'Space Grotesk'}.card p{color:var(--muted);font-size:14px;line-height:1.55;min-height:42px}.card .symbol{font-size:25px}.field{margin:14px 0}.field label{display:block;color:#c5cada;font-size:12px;font-weight:700;margin-bottom:7px}.row{display:flex;gap:10px}.row>*{flex:1}.check{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.check input{width:auto}.primary{width:100%;margin-top:8px}.statusline{text-align:center;margin:25px;color:var(--muted);font-size:12px}
+#chat{height:100vh;min-height:550px;display:grid;grid-template-columns:250px minmax(0,1fr) 230px;overflow:hidden;background:#151820}
+.sidebar{background:#191c24;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;min-height:0}.sidebrand{display:flex;align-items:center;gap:10px;font:700 19px 'Space Grotesk';padding:0 8px 22px}.roomtag{background:#11151e;border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:18px}.roomtag strong{display:block;font-size:14px;overflow-wrap:anywhere}.roomtag span{font-size:11px;color:var(--muted)}.side-label{font-size:10px;letter-spacing:1.4px;color:#777f94;font-weight:800;padding:12px 9px 7px}.channel{padding:10px;border-radius:10px;color:#d7dbea;background:#252a38;font-weight:700;font-size:13px}.user-self{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 6px 0;border-top:1px solid var(--line)}.avatar{width:36px;height:36px;border-radius:13px;display:grid;place-items:center;font-weight:800;flex-shrink:0;color:#111;font-size:16px}.user-self strong{font-size:12px;display:block}.user-self span{font-size:10px;color:var(--muted)}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0}.topbar{height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#191c24}.topbar h3{margin:0;font:700 16px 'Space Grotesk'}.top-actions{display:flex;gap:8px}.ghost{background:#292f40;color:#dce1f3;padding:9px 12px;font-size:12px}.messages{flex:1;overflow:auto;padding:24px max(18px,4vw);display:flex;flex-direction:column;gap:18px}.welcome{text-align:center;color:var(--muted);font-size:13px;margin:20px auto 10px;max-width:400px}.msg{display:flex;gap:12px;max-width:850px;animation:rise .2s ease}.msg .avatar{width:38px;height:38px;border-radius:14px}.msgbody{min-width:0}.msghead{display:flex;align-items:baseline;gap:9px;margin:1px 0 5px}.msghead strong{font-size:13px}.msghead time{font-size:10px;color:#737c90}.msgtext{font-size:14px;line-height:1.55;color:#e0e3ed;overflow-wrap:anywhere;white-space:pre-wrap}.msgtext a{color:#9eacff;text-decoration:underline}.msgimage{display:block;max-width:min(420px,100%);max-height:340px;object-fit:contain;border-radius:13px;margin-top:9px;border:1px solid var(--line);cursor:pointer}.composer-wrap{padding:12px 20px 18px}.composer{background:#242936;border:1px solid #343b4d;border-radius:16px;display:flex;align-items:flex-end;gap:8px;padding:9px}.composer textarea{background:transparent;color:white;border:0;resize:none;outline:0;flex:1;max-height:130px;min-height:24px;padding:8px;font:14px 'DM Sans'}.iconbtn{background:transparent;color:#aab2c8;padding:8px;font-size:20px}.send{border-radius:11px;padding:10px 14px}.hint{font-size:10px;color:#70798d;padding:7px 4px 0}.members{background:#191c24;border-left:1px solid var(--line);padding:22px 14px;overflow:auto}.members h4{font-size:11px;color:#9098ac;letter-spacing:1px;margin:5px 8px 16px}.member{display:flex;align-items:center;gap:9px;padding:8px;border-radius:10px}.member .avatar{width:30px;height:30px;border-radius:11px;font-size:13px}.member strong{font-size:12px}.online{width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:auto}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#30384c;border:1px solid #48516b;color:white;padding:11px 16px;border-radius:12px;font-size:13px;box-shadow:0 10px 35px #0006;z-index:10}
+.modal-bg{position:fixed;inset:0;background:#05070bcc;display:grid;place-items:center;z-index:20;padding:20px}.modal{width:min(420px,100%);background:#202532;border:1px solid #394157;border-radius:20px;padding:24px}.modal h3{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px;line-height:1.5}.modal-actions{display:flex;gap:9px;margin-top:18px}.modal-actions button{flex:1}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:850px){#chat{grid-template-columns:190px minmax(0,1fr)}.members{display:none}.sidebar{padding:15px 10px}}
+@media(max-width:600px){#landing{padding:25px 15px}.hero{padding:55px 5px 35px}.cards{grid-template-columns:1fr}.card p{min-height:0}#chat{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 12px}.top-actions .ghost{padding:8px;font-size:11px}.messages{padding:17px 13px}.composer-wrap{padding:9px}.hint{display:none}}
+</style>
+</head>
+<body>
+<section id="landing">
+  <div class="brand"><div class="logo">✦</div>Classcord</div>
+  <div class="hero"><span class="eyebrow">✦ TU CLASE, TU ESPACIO</span><h1>Habla, comparte<br><span class="gradient">y conecta.</span></h1><p>Crea una sala privada para tus amigos o entra con un código. Sin registros, sin complicaciones: solo vosotros.</p></div>
+  <div class="cards">
+    <div class="card"><div class="symbol">🚀</div><h2>Crear una sala</h2><p>Abre tu propia sala, decide cuántos amigos pueden entrar y añade una contraseña si quieres.</p>
+      <div class="field"><label>Tu nombre</label><input id="createName" maxlength="24" placeholder="¿Cómo te llamas?"></div>
+      <div class="row"><div class="field"><label>Límite de personas</label><input id="capacity" type="number" min="2" max="20" value="8"></div><div class="field"><label>Contraseña (opcional)</label><input id="createPass" type="password" placeholder="Sin contraseña"></div></div>
+      <button class="primary" id="createBtn">Crear sala <span>→</span></button>
+    </div>
+    <div class="card"><div class="symbol">🎟️</div><h2>Unirse a una sala</h2><p>Introduce el código que te ha pasado quien ha creado la sala y entra en la conversación.</p>
+      <div class="field"><label>Tu nombre</label><input id="joinName" maxlength="24" placeholder="¿Cómo te llamas?"></div>
+      <div class="field"><label>Código de sala</label><input id="roomCode" maxlength="12" placeholder="Ej. K7P9Q2" style="text-transform:uppercase"></div>
+      <div class="field"><label>Contraseña de la sala</label><input id="joinPass" type="password" placeholder="Si tiene contraseña"></div>
+      <button class="primary" id="joinBtn">Unirme a la sala <span>→</span></button>
+    </div>
+  </div>
+  <div class="statusline">🟢 Conexión entre amigos · No necesitas crear una cuenta</div>
+</section>
+<section id="chat" class="hidden">
+  <aside class="sidebar"><div class="sidebrand"><div class="logo" style="width:32px;height:32px;font-size:17px">✦</div>Classcord</div>
+    <div class="roomtag"><span>SALA ACTUAL</span><strong id="sideRoom">—</strong><span id="sideMeta">Conectando…</span></div>
+    <div class="side-label">CANALES DE TEXTO</div><div class="channel">#　general</div>
+    <div class="user-self"><div class="avatar" id="myAvatar"></div><div><strong id="myName">Tú</strong><span>En línea</span></div></div>
+  </aside>
+  <main class="main"><header class="topbar"><h3># general</h3><div class="top-actions"><button class="ghost" id="inviteBtn">↗ Invitar</button><button class="ghost" id="leaveBtn">Salir</button></div></header>
+    <div class="messages" id="messages"><div class="welcome">✦ Bienvenido a Classcord. ¡Que empiece la conversación!</div></div>
+    <div class="composer-wrap"><div class="composer"><button class="iconbtn" id="imageBtn" title="Subir imagen">＋</button><textarea id="messageInput" rows="1" placeholder="Escribe un mensaje… (Enter para enviar)"></textarea><button class="send" id="sendBtn">Enviar ➤</button><input id="fileInput" type="file" accept="image/*" class="hidden"></div><div class="hint">Enter para enviar · Shift + Enter para nueva línea · También puedes pegar imágenes con Ctrl + V</div></div>
+  </main>
+  <aside class="members"><h4 id="memberCount">MIEMBROS — 1</h4><div id="memberList"></div></aside>
+</section>
+<div id="toast" class="hidden"></div>
+<div id="modalRoot"></div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(() => {
+const $=id=>document.getElementById(id);
+let peer=null, connections=new Map(), profile=null, roomCode='', roomPassword='', maxPeople=8, isHost=false, hostConn=null, peersInfo=new Map(), roomReady=false, reconnecting=false;
+const palette=['#a6b5ff','#83dfc1','#ffbd8b','#e6a3d8','#9ed8ef','#f2d47c','#b8a2ff','#ff9b9b'];
+function avatarFor(name,seed){const color=palette[seed%palette.length], letter=(name.trim()[0]||'?').toUpperCase();return {color,letter,seed};}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.add('hidden'),2800)}
+function cleanName(v){return (v||'').trim().slice(0,24)}
+function makeCode(){return Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('')}
+function peerId(code){return 'classcord-'+code.toLowerCase()}
+function showChat(){ $('landing').classList.add('hidden');$('chat').classList.remove('hidden');$('sideRoom').textContent=roomCode;$('sideMeta').textContent=(isHost?'Anfitrión':'Invitado')+' · '+(maxPeople)+' plazas';$('myName').textContent=profile.name;$('myAvatar').textContent=profile.avatar.letter;$('myAvatar').style.background=profile.avatar.color;renderMembers(); }
+function showLanding(){ $('chat').classList.add('hidden');$('landing').classList.remove('hidden'); }
+function addMember(id,info){peersInfo.set(id,info);renderMembers()}
+function renderMembers(){const entries=[['me',profile],...Array.from(peersInfo.entries())];$('memberCount').textContent='MIEMBROS — '+entries.length;$('memberList').innerHTML='';entries.forEach(([id,p])=>{if(!p)return;const d=document.createElement('div');d.className='member';const a=document.createElement('div');a.className='avatar';a.textContent=p.avatar.letter;a.style.background=p.avatar.color;const n=document.createElement('strong');n.textContent=p.name+(id==='me'?' (tú)':'');const dot=document.createElement('span');dot.className='online';d.append(a,n,dot);$('memberList').append(d)})}
+function linkify(text){const escaped=text.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));return escaped.replace(/(https?:\/\/[^\s<]+)/g,url=>{let safe=url.replace(/[),.!?]+$/,'');return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${safe}</a>`+(url.slice(safe.length))})}
+function renderMessage(msg){const d=document.createElement('div');d.className='msg';const a=document.createElement('div');a.className='avatar';a.textContent=msg.avatar.letter;a.style.background=msg.avatar.color;const body=document.createElement('div');body.className='msgbody';const head=document.createElement('div');head.className='msghead';const name=document.createElement('strong');name.textContent=msg.name;const time=document.createElement('time');time.textContent=new Date(msg.time||Date.now()).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});head.append(name,time);body.append(head);if(msg.text){const t=document.createElement('div');t.className='msgtext';t.innerHTML=linkify(msg.text);body.append(t)}if(msg.image){const img=document.createElement('img');img.className='msgimage';img.src=msg.image;img.alt='Imagen compartida';img.onclick=()=>window.open(msg.image,'_blank','noopener');body.append(img)}d.append(a,body);$('messages').append(d);$('messages').scrollTop=$('messages').scrollHeight}
+function sendPacket(packet){if(isHost){connections.forEach(c=>{if(c.open)try{c.send(packet)}catch(e){}})}else if(hostConn?.open){try{hostConn.send(packet)}catch(e){}}}
+function sendMessage(text,image){const msg={type:'message',name:profile.name,avatar:profile.avatar,text:text||'',image:image||null,time:Date.now()};renderMessage(msg);sendPacket(msg)}
+function sendSystem(text){renderMessage({name:'Classcord',avatar:{letter:'✦',color:'#9aa5ff'},text,time:Date.now()})}
+function sendMembers(){const list=Array.from(peersInfo.values());const data={type:'members',members:list};if(!isHost)return;connections.forEach(c=>{if(c.open)c.send(data)})}
+function removeConnection(id){connections.delete(id);peersInfo.delete(id);renderMembers();if(isHost)sendMembers()}
+function handleHostConn(conn){conn.on('data',data=>{if(!data||typeof data!=='object')return;
+ if(data.type==='hello'){const count=peersInfo.size;if(count>=maxPeople-1){conn.send({type:'reject',reason:'La sala está llena.'});conn.close();return}
+ if(roomPassword && data.password!==roomPassword){conn.send({type:'reject',reason:'Contraseña incorrecta.'});conn.close();return}
+ conn.metadataProfile=data.profile;peersInfo.set(conn.peer,data.profile);conn.send({type:'welcome',profile:profile,members:Array.from(peersInfo.values()),room:roomCode,max:maxPeople});sendMembers();sendSystem(data.profile.name+' se ha unido.');return}
+ if(data.type==='message'){if(!peersInfo.has(conn.peer))return;renderMessage(data);connections.forEach(c=>{if(c!==conn&&c.open)c.send(data)})}
+ });conn.on('close',()=>{const p=peersInfo.get(conn.peer);removeConnection(conn.peer);if(p)sendSystem(p.name+' ha salido.')});conn.on('error',()=>removeConnection(conn.peer));}
+function startHost(){const name=cleanName($('createName').value);if(!name){toast('Escribe tu nombre primero.');return}maxPeople=Math.max(2,Math.min(20,Number($('capacity').value)||8));roomPassword=$('createPass').value;isHost=true;roomCode=makeCode();profile={name,avatar:avatarFor(name,Math.floor(Math.random()*palette.length))};$('createBtn').disabled=true;$('createBtn').textContent='Creando…';
+ peer=new Peer(peerId(roomCode));peer.on('open',()=>{roomReady=true;showChat();sendSystem('Sala creada. Comparte el código '+roomCode+' para invitar a tus amigos.');$('createBtn').disabled=false;$('createBtn').innerHTML='Crear sala →'});peer.on('connection',conn=>{connections.set(conn.peer,conn);handleHostConn(conn)});peer.on('error',err=>{console.error(err);toast('No se pudo crear la sala. Prueba otra vez.');$('createBtn').disabled=false;$('createBtn').innerHTML='Crear sala →';try{peer.destroy()}catch(e){}});peer.on('disconnected',()=>{if(peer&&!peer.destroyed)peer.reconnect()});}
+function startJoin(){const name=cleanName($('joinName').value),code=$('roomCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!name||!code){toast('Escribe tu nombre y el código de sala.');return}roomCode=code;roomPassword=$('joinPass').value;isHost=false;profile={name,avatar:avatarFor(name,Math.floor(Math.random()*palette.length))};$('joinBtn').disabled=true;$('joinBtn').textContent='Conectando…';
+ peer=new Peer();peer.on('open',()=>{hostConn=peer.connect(peerId(roomCode),{reliable:true});hostConn.on('open',()=>hostConn.send({type:'hello',profile,password:roomPassword}));hostConn.on('data',data=>{if(data.type==='reject'){toast(data.reason);hostConn.close();peer.destroy();$('joinBtn').disabled=false;$('joinBtn').innerHTML='Unirme a la sala →';return}
+ if(data.type==='welcome'){maxPeople=data.max;peersInfo.clear();(data.members||[]).forEach(p=>{if(p.name!==profile.name)peersInfo.set('member-'+p.name,p)});showChat();sendSystem('Te has unido a la sala. ¡Di hola!')}
+ if(data.type==='members'){peersInfo.clear();(data.members||[]).forEach((p,i)=>{if(p.name!==profile.name)peersInfo.set('member-'+i,p)});renderMembers()}
+ if(data.type==='message')renderMessage(data);
+ });hostConn.on('close',()=>{if(!reconnecting&&$('chat').classList.contains('hidden')===false){toast('Se ha perdido la conexión con el anfitrión.');sendSystem('Conexión perdida. El anfitrión puede haberse desconectado.')}});hostConn.on('error',()=>{toast('No se pudo conectar. Comprueba el código y que el anfitrión siga conectado.');$('joinBtn').disabled=false;$('joinBtn').innerHTML='Unirme a la sala →'})});peer.on('error',err=>{console.error(err);toast('No se pudo conectar. Comprueba el código y que el anfitrión siga conectado.');$('joinBtn').disabled=false;$('joinBtn').innerHTML='Unirme a la sala →'});}
+function leave(){if(peer){try{peer.destroy()}catch(e){}}connections.clear();peersInfo.clear();profile=null;hostConn=null;isHost=false;roomReady=false;showLanding();$('messages').innerHTML='<div class="welcome">✦ Bienvenido a Classcord. ¡Que empiece la conversación!</div>'}
+$('createBtn').onclick=startHost;$('joinBtn').onclick=startJoin;$('leaveBtn').onclick=leave;
+$('inviteBtn').onclick=()=>{const url=location.href.split('#')[0]+'#'+roomCode;const text='¡Únete a mi sala de Classcord! Código: '+roomCode+' · '+url;navigator.clipboard?.writeText(text).then(()=>toast('Invitación copiada. ¡Pásasela a tus amigos!')).catch(()=>prompt('Copia esta invitación:',text))||prompt('Copia esta invitación:',text)};
+$('sendBtn').onclick=()=>{const v=$('messageInput').value.trim();if(v){sendMessage(v);$('messageInput').value='';$('messageInput').style.height='auto'}};
+$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('sendBtn').click()}});
+$('messageInput').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,130)+'px'});
+$('imageBtn').onclick=()=>$('fileInput').click();
+function uploadFile(file){if(!file||!file.type.startsWith('image/')){toast('Elige un archivo de imagen.');return}if(file.size>4*1024*1024){toast('La imagen pesa demasiado (máximo 4 MB).');return}const reader=new FileReader();reader.onload=()=>sendMessage('',reader.result);reader.readAsDataURL(file)}
+$('fileInput').onchange=e=>{uploadFile(e.target.files[0]);e.target.value=''};
+document.addEventListener('paste',e=>{if(!$('chat').classList.contains('hidden')){const items=e.clipboardData?.items||[];for(const item of items){if(item.type.startsWith('image/')){uploadFile(item.getAsFile());e.preventDefault();break}}}});
+if(location.hash.length>1){$('roomCode').value=location.hash.slice(1).toUpperCase()}
+})();
+</script>
+</body></html>
