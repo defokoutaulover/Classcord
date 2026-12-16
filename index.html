@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classcord v0.3 Beta — Tu espacio</title>
+<meta name="theme-color" content="#5865f2">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ==================== PANTALLA DE INICIO (LANDING) ==================== -->
+<section id="landing">
+  <header class="topbar-landing">
+    <div class="brand">
+      <div class="logo">✦</div>
+      <div>
+        <span>Classcord</span>
+        <span class="version-badge">v0.3 Beta</span>
+      </div>
+    </div>
+    <div class="landing-controls">
+      <button class="ghost icon-pill" id="landingThemeBtn" title="Cambiar tema">🌓 Tema</button>
+      <button class="ghost icon-pill" id="landingAccentBtn" title="Color de acento">🎨 Acento</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">✦ TU CLASE, TU ESPACIO · SIN REGISTROS</span>
+    <h1>Habla, comparte<br><span class="gradient">y juega en grupo.</span></h1>
+    <p>Crea una sala temporal para hasta 30 amigos o entra con un código de invitación. Canales personalizados, minijuegos sincronizados, GIFs y cero cuentas.</p>
+  </div>
+
+  <!-- Personalización rápida de perfil antes de entrar -->
+  <div class="profile-setup-card">
+    <div class="profile-preview-box">
+      <div class="avatar avatar-lg" id="previewAvatar">?</div>
+      <div class="profile-preview-meta">
+        <strong id="previewName">Tu Perfil Temporal</strong>
+        <span class="small">Personaliza tu icono y color antes de entrar</span>
+      </div>
+    </div>
+    <div class="profile-pickers">
+      <div class="picker-group">
+        <label>Icono / Emoji</label>
+        <div class="avatar-choices" id="avatarIconChoices"></div>
+      </div>
+      <div class="picker-group">
+        <label>Color de avatar</label>
+        <div class="color-choices" id="avatarColorChoices"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cards">
+    <!-- Crear sala -->
+    <div class="card">
+      <div class="card-header-icon">🚀</div>
+      <h2>Crear una sala</h2>
+      <p>Abre una sala temporal como anfitrión, elige el aforo (hasta 30) y añade contraseña si quieres.</p>
+      <div class="field">
+        <label for="createName">Tu nombre</label>
+        <input id="createName" maxlength="24" placeholder="¿Cómo te llamas?">
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="capacity">Máx. participantes (2–30)</label>
+          <input id="capacity" type="number" min="2" max="30" value="10">
+        </div>
+        <div class="field">
+          <label for="createPass">Contraseña (opcional)</label>
+          <input id="createPass" type="password" placeholder="Sin contraseña">
+        </div>
+      </div>
+      <label class="check">
+        <input id="publicRoom" type="checkbox" checked>
+        <span>Sala pública (intentar mostrar en el listado)</span>
+      </label>
+      <button class="primary" id="createBtn">Crear sala <span>→</span></button>
+    </div>
+
+    <!-- Unirse a sala -->
+    <div class="card">
+      <div class="card-header-icon">🎟️</div>
+      <h2>Unirse a una sala</h2>
+      <p>Introduce el código de 6 caracteres o usa un enlace de invitación directo.</p>
+      <div class="field">
+        <label for="joinName">Tu nombre</label>
+        <input id="joinName" maxlength="24" placeholder="¿Cómo te llamas?">
+      </div>
+      <div class="field">
+        <label for="roomCode">Código de sala</label>
+        <input id="roomCode" maxlength="12" placeholder="Ej. K7P9Q2" style="text-transform:uppercase">
+      </div>
+      <div class="field">
+        <label for="joinPass">Contraseña de la sala</label>
+        <input id="joinPass" type="password" placeholder="Si tiene contraseña">
+      </div>
+      <button class="primary" id="joinBtn">Unirme a la sala <span>→</span></button>
+    </div>
+  </div>
+
+  <!-- Listado de salas públicas -->
+  <div class="public-list">
+    <div class="public-head">
+      <h3>🌐 Salas públicas disponibles</h3>
+      <button class="ghost" id="refreshRooms">↻ Actualizar</button>
+    </div>
+    <div class="room-list" id="publicRooms">
+      <div class="small">Pulsa «Actualizar» para buscar salas disponibles o entra directamente con un código.</div>
+    </div>
+  </div>
+
+  <div class="statusline">
+    🟢 Conexión P2P directa (WebRTC/PeerJS) · Sin cuentas · El anfitrión mantiene la sala activa mientras tenga la pestaña abierta
+  </div>
+</section>
+
+<!-- ==================== INTERFAZ PRINCIPAL DE SALA ==================== -->
+<section id="chat" class="hidden">
+  <!-- Overlay móvil para cerrar paneles laterales -->
+  <div id="mobileBackdrop" class="mobile-backdrop hidden"></div>
+
+  <!-- Barra lateral izquierda: Sala, Canales, Actividades, Perfil -->
+  <aside class="sidebar" id="leftSidebar">
+    <div class="sidebrand">
+      <div class="logo logo-sm">✦</div>
+      <span>Classcord</span>
+      <span class="version-pill">0.3</span>
+    </div>
+
+    <div class="roomtag">
+      <div class="roomtag-top">
+        <span class="badge-live">● EN VIVO</span>
+        <span id="roomPrivacyTag" class="badge-privacy">Pública</span>
+      </div>
+      <strong id="sideRoom">—</strong>
+      <span id="sideMeta">Conectando…</span>
+    </div>
+
+    <!-- Sección de Canales -->
+    <div class="side-section-head">
+      <span class="side-label">CANALES DE TEXTO</span>
+      <button class="icon-mini-btn host-only hidden" id="addChannelBtn" title="Crear canal">＋</button>
+    </div>
+    <div class="channel-list" id="channelList"></div>
+
+    <!-- Sección de Minijuegos / Actividades -->
+    <div class="side-section-head" style="margin-top:12px">
+      <span class="side-label">ACTIVIDADES Y JUEGOS</span>
+    </div>
+    <div class="activities-nav">
+      <button class="activity-btn" data-game="draw">🎨 Dibuja y adivina</button>
+      <button class="activity-btn" data-game="trivia">🧠 Trivia rápida</button>
+      <button class="activity-btn" data-game="words">🔤 Cadena de palabras</button>
+    </div>
+
+    <!-- Botón Plan Gratuito (Rickroll) y Premium -->
+    <div class="promo-box">
+      <div id="premiumStatusBanner" class="premium-banner hidden">👑 Classcord Nitro Activo</div>
+      <button class="free-plan-btn" id="freePlanBtn">✨ Plan gratuito</button>
+    </div>
+
+    <!-- Perfil propio abajo -->
+    <div class="user-self">
+      <div class="avatar" id="myAvatar"></div>
+      <div class="user-self-info">
+        <strong id="myName">Tú</strong>
+        <span id="myRoleLabel">En línea</span>
+      </div>
+      <button class="icon-mini-btn" id="editProfileBtn" title="Editar perfil y apariencia">⚙️</button>
+    </div>
+  </aside>
+
+  <!-- Zona Central: Topbar + Chat + Minijuegos -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="ghost mobile-only" id="toggleChannelsBtn" title="Canales">☰</button>
+        <div class="channel-title-wrap">
+          <h3 id="activeChannelTitle"># general</h3>
+          <span id="activeChannelDesc" class="small">Chat principal de la sala</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="ghost host-only hidden" id="hostSettingsBtn" title="Opciones de sala y Premium">👑 Sala</button>
+        <button class="ghost" id="inviteBtn" title="Copiar enlace y código">↗ Invitar</button>
+        <button class="ghost mobile-only" id="toggleMembersBtn" title="Miembros">👥</button>
+        <button class="ghost danger-ghost" id="leaveBtn">Salir</button>
+      </div>
+    </header>
+
+    <!-- Panel de Minijuegos (se despliega encima del chat cuando está activo) -->
+    <div id="gameContainer" class="game-container hidden"></div>
+
+    <!-- Lista de mensajes del canal activo -->
+    <div class="messages" id="messages"></div>
+
+    <!-- Autocompletado de menciones -->
+    <div id="mentionAutocomplete" class="mention-popup hidden"></div>
+
+    <!-- Vista previa de imagen ANTES de enviar (requisito obligatorio) -->
+    <div id="imagePreviewBar" class="image-preview-bar hidden">
+      <div class="preview-thumb-wrap">
+        <img id="imagePreviewImg" alt="Vista previa">
+        <div class="preview-meta">
+          <strong id="imagePreviewName">imagen.jpg</strong>
+          <span id="imagePreviewSize" class="small">Lista para enviar</span>
+        </div>
+      </div>
+      <button class="ghost danger-ghost" id="cancelImageBtn" title="Quitar imagen">✕ Cancelar</button>
+    </div>
+
+    <!-- Compositor de mensajes -->
+    <div class="composer-wrap">
+      <div class="composer">
+        <button class="iconbtn" id="emojiBtn" title="Emojis">😊</button>
+        <button class="iconbtn" id="gifBtn" title="Buscar GIF en Tenor">GIF</button>
+        <button class="iconbtn" id="imageBtn" title="Adjuntar imagen">🖼️</button>
+        <textarea id="messageInput" rows="1" placeholder="Escribe un mensaje en #general… (@ para mencionar)"></textarea>
+        <button class="send" id="sendBtn">Enviar ➤</button>
+        <input id="fileInput" type="file" accept="image/*" class="hidden">
+      </div>
+      <div class="hint">Enter envía · Shift + Enter salto de línea · @ menciona · Ctrl + V pega imagen (con vista previa)</div>
+    </div>
+  </main>
+
+  <!-- Barra lateral derecha: Miembros conectados -->
+  <aside class="members" id="rightSidebar">
+    <h4 id="memberCount">MIEMBROS — 1</h4>
+    <div id="memberList"></div>
+  </aside>
+</section>
+
+<!-- Panel flotante de Emojis -->
+<div id="emojiPanel" class="popover-panel emoji-panel hidden"></div>
+
+<!-- Panel flotante de GIFs (Tenor) -->
+<div id="gifPanel" class="popover-panel gif-panel hidden">
+  <div class="gif-panel-head">
+    <input id="gifSearchInput" placeholder="Buscar GIFs en Tenor…">
+    <button class="ghost" id="closeGifBtn">✕</button>
+  </div>
+  <div id="gifGrid" class="gif-grid">
+    <div class="small">Escribe algo para buscar GIFs o explora tendencias.</div>
+  </div>
+</div>
+
+<!-- Menú contextual de moderación (clic derecho sobre miembro) -->
+<div id="contextMenu" class="context-menu hidden"></div>
+
+<!-- Pantalla completa Rickroll ("Plan gratuito") -->
+<div id="rickrollOverlay" class="rickroll-overlay hidden">
+  <div class="rickroll-card">
+    <div class="rickroll-badge">🎁 ACTIVANDO PLAN GRATUITO DE CLASSCORD...</div>
+    <h2>¡Nunca te vamos a abandonar! 🕺</h2>
+    <div class="rickroll-video-wrap">
+      <iframe id="rickrollIframe" src="" title="Never Gonna Give You Up" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+    <p class="small">Nota: El vídeo se reproduce desde YouTube; Classcord no controla los anuncios externos de la plataforma.</p>
+    <div class="rickroll-footer">
+      <span id="rickrollCountdown">Podrás volver al chat en 15s…</span>
+      <button id="rickrollCloseBtn" class="primary" disabled>Espera 15s</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast y Modales -->
+<div id="toast" class="hidden"></div>
+<div id="modalRoot"></div>
+
+<!-- Librería PeerJS para WebRTC P2P -->
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<!-- Scripts modulares de Classcord v0.3 Beta -->
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
